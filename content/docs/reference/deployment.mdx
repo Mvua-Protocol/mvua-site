@@ -1,12 +1,12 @@
 ---
 title: Testnet deployment
-description: The live Stellar testnet contract addresses and the first settled season, with block explorer links.
+description: The live Stellar testnet contract addresses and the seasons settled on them, with block explorer links.
 section: Reference
 sectionOrder: 2
 order: 2
 ---
 
-Mvua runs on Stellar testnet today. These are the deployed contract addresses and a link to the first full season that settled on chain. This is pre alpha: the addresses are provisional, they can change on a redeploy and nothing here holds real funds.
+Mvua runs on Stellar testnet today. These are the deployed contract addresses and links to the seasons that settled on chain. This is pre alpha: the addresses are provisional, they can change on a redeploy and nothing here holds real funds.
 
 ## Network
 
@@ -18,12 +18,14 @@ Each contract has one job (see the [protocol reference](/docs/reference/protocol
 
 | Contract | Role | Address on Stellar Expert |
 | --- | --- | --- |
-| `risk-pool` | Holds the capital | [CBCM4INQ...N6KBB](https://stellar.expert/explorer/testnet/contract/CBCM4INQE7EP22NCQNE3CAGYG2OHB52OEBRPPGA7CPOST7XPON3N6KBB) |
-| `policy` | Records the terms | [CBVAHVPC...JVFM](https://stellar.expert/explorer/testnet/contract/CBVAHVPCKRD7VT7IXNGVDZMFJ5IIXPDD2PZBXOB33FOXPIK632JLJVFM) |
+| `risk-pool` | Holds the capital | [CB5S3UUG...2C6GP](https://stellar.expert/explorer/testnet/contract/CB5S3UUGWB6FWWKKX45YBGOWCW3UXDIG6ECOT44ML65X7ALNG3L2C6GP) |
+| `policy` | Records the terms | [CAY4U7XF...4GUZJ](https://stellar.expert/explorer/testnet/contract/CAY4U7XFKMULFTMJP3YS66VNCVFDVGJMM5JGEBPFCVPZYXABBUZ4GUZJ) |
 | `oracle-adapter` | Brings in the weather | [CCB4A2D3...TWSWF](https://stellar.expert/explorer/testnet/contract/CCB4A2D3HYHRRL5XWEPRQPVPC4FD2GAU63WLQOXCW6AFLPNA64ETWSWF) |
 | `trigger-engine` | Decides the season | [CBILV7F6...AZRR](https://stellar.expert/explorer/testnet/contract/CBILV7F6PKECVKSYR23RU5VWYGRWKDTFF6EUY53RM6DF6SNYF2MGAZRR) |
-| `payout-vault` | Releases the money | [CAVTQ46Q...VK5A](https://stellar.expert/explorer/testnet/contract/CAVTQ46QSIBFOYDAHBTS44ZUUKEMLGXQKETHQVKICY4EEGIPCAYEVK5A) |
+| `payout-vault` | Releases the money | [CB2FGWXE...CA5PH](https://stellar.expert/explorer/testnet/contract/CB2FGWXE4MD54GOSUDQ3FIAZAYU3ZVD345BWFVFITLBH3BCPPFFCA5PH) |
 | settlement token | The USDC style asset | [CAOXWNHS...MGBL](https://stellar.expert/explorer/testnet/contract/CAOXWNHSM7RCF6Z7OQXVOOPE2BBJMCLKZNKRDY23KU6THZLCR7LKMGBL) |
+
+`risk-pool`, `policy` and `payout-vault` were redeployed on 2026-11-23 with per season fee caps and fee payouts, the fix that lets an expired policy still be paid, and a vault that checks every payout against the policy record. The first season ran on the previous ones: [risk-pool](https://stellar.expert/explorer/testnet/contract/CBCM4INQE7EP22NCQNE3CAGYG2OHB52OEBRPPGA7CPOST7XPON3N6KBB), [policy](https://stellar.expert/explorer/testnet/contract/CBVAHVPCKRD7VT7IXNGVDZMFJ5IIXPDD2PZBXOB33FOXPIK632JLJVFM) and [payout-vault](https://stellar.expert/explorer/testnet/contract/CAVTQ46QSIBFOYDAHBTS44ZUUKEMLGXQKETHQVKICY4EEGIPCAYEVK5A).
 
 The `oracle-adapter` was redeployed on 2026-11-09 with a fix that accepts each signed reading only once and counts one value per publisher. The first season below ran on the previous oracle ([CD4XMGP7...2PLWI](https://stellar.expert/explorer/testnet/contract/CD4XMGP7ZSJW7X4HDSTVJAVV4ZXYWVXFSIMM24FUTIT6L3AK2IN2PLWI)), and its transactions remain valid.
 
@@ -34,6 +36,15 @@ A full season ran end to end against real wall-clock time: a farmer bought cover
 - [Finalize transaction](https://stellar.expert/explorer/testnet/tx/81d77cc957f6b54741b9a713bb4e3f232edb5ccb2da7bfba3d824b60b9678d1c): locks the severity at 2857 bps after the challenge window.
 - [Payout transaction](https://stellar.expert/explorer/testnet/tx/f3dc31b40ecea54034489099959d59a6b859d158f1f2c081a3cf2a5da18bd087): the vault records the 2857000 payout.
 - [Claim transaction](https://stellar.expert/explorer/testnet/tx/54dbde6b4f543cb3db7b0d1544b9ee09f857d3d27fa6223fa4f4ea4fbef44e3e): the farmer receives the payout.
+
+## The proving season on the redeployed contracts
+
+A second season, run from 2026-11-23 to 2026-11-29 on the redeployed contracts, proves each change on chain. It used a 4 day demo index on the live Kano feed during the dry season, so the drought was certain, with fees switched on at 2% to the protocol and 3% to publishers.
+
+- The premium of 110000 split into 2200 protocol fee, 3300 publisher fee and 104500 to reserves.
+- After the coverage window ended, anyone could mark the policy expired, and it was ([expire transaction](https://stellar.expert/explorer/testnet/tx/f664228245c0547cb19808e0347cb3efc3564d79aa89000027b6eb4f5b4a1e6e)), before the drought was confirmed. The trigger still [finalized](https://stellar.expert/explorer/testnet/tx/db026b73257237397addfb9a6dc48bf4d45999ccefd53b889064fa99c69e6fb5) at full severity.
+- The vault [paid](https://stellar.expert/explorer/testnet/tx/2bc9b5cc1998dc7275e0178f2c1383ca981b11d6f398e39e16bb0598898aabd4) 10000000 after checking the entry against the policy record, the expired policy was then [marked triggered](https://stellar.expert/explorer/testnet/tx/46b7f65c1f6470c310befd4d519aa8e62b93ead935d4b8cc2b766cec6bd74f4b) and paid, and the farmer [claimed](https://stellar.expert/explorer/testnet/tx/efeb0ed9c1981eb0898000ae8d99eae275a4896effe2b4222d9d3a5637001300).
+- The fees were paid out to the [publishers' account](https://stellar.expert/explorer/testnet/tx/d008a3ec3ce64fc4af7529d957bb42ee67a84341d9a55fb98f2f425b28f7f842) and the [protocol](https://stellar.expert/explorer/testnet/tx/93266d1afae3da2587dc781e9782c3c0b99975d358706ec9e5194a5d7142678a) without moving the reserves, which ended at exactly 30104500: 40000000 deposited, plus 104500 net premium, minus the 10000000 payout.
 
 <Callout type="warn" title="Testnet only">
 These contracts are on Stellar testnet for validation. They are not audited, hold no real value and the addresses may change as the protocol iterates. Mainnet is gated behind an external audit and a full beta season.

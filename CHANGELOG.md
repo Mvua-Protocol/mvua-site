@@ -52,6 +52,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   droughts, pricing, ruin probabilities and publisher earnings.
 - Choma and Masvingo are frozen on testnet (indices 3 and 4); the index
   methodology and pilot regions pages list all four frozen regions.
+- The testnet deployment page lists the risk-pool, policy and payout-vault
+  redeployed on 2026-11-23, keeps the first season's contracts as its proof, and
+  adds the proving season on the new contracts with its transactions.
 - Press folder: the article "Insurance That Pays When the Rain Doesn't" and its
   cover (`press/`, outside the build), with the cover image also served at
   `/press/mvua-protocol-cover.png`.
