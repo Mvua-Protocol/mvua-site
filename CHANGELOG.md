@@ -55,6 +55,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The testnet deployment page lists the risk-pool, policy and payout-vault
   redeployed on 2026-11-23, keeps the first season's contracts as its proof, and
   adds the proving season on the new contracts with its transactions.
+- Security reference page (`/docs/reference/security`): how to report a
+  vulnerability, advisory GHSA-j7mx-4cjh-7988 (what was wrong, why the damage
+  was limited, the fix and its on chain proof, credit to the reporter), the
+  hardening from the pre-redeploy audit, and what comes before mainnet.
 - Press folder: the article "Insurance That Pays When the Rain Doesn't" and its
   cover (`press/`, outside the build), with the cover image also served at
   `/press/mvua-protocol-cover.png`.

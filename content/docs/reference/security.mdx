@@ -1,0 +1,60 @@
+---
+title: Security
+description: How to report a vulnerability, the advisories published so far, what was fixed and how, and where Mvua stands on audits.
+section: Reference
+sectionOrder: 2
+order: 3
+---
+
+Mvua's contracts hold investors' capital and farmers' premiums, so a bug does not crash an app: it sends money to the wrong place. This page lists how to report a problem, every advisory published so far and how each was fixed, and the security work still ahead.
+
+<Callout type="warn" title="Testnet only, not yet audited">
+Everything described here runs on Stellar testnet, which holds no real value. An external audit is required before any mainnet deployment.
+</Callout>
+
+## Reporting a vulnerability
+
+Please do not open a public issue. Use GitHub's private vulnerability reporting on the affected repository (the Security tab, then "Report a vulnerability"):
+
+- [mvua-contract](https://github.com/Mvua-Protocol/mvua-contract/security) for the Soroban contracts
+- [mvua-publisher](https://github.com/Mvua-Protocol/mvua-publisher/security) for the weather data publisher
+
+Include the affected contract or component, the commit or release, the network and contract id if deployed, steps to reproduce, and your view of the impact. A high severity report is acknowledged within 72 hours, and reporters are credited unless they prefer otherwise. The full policy is in each repository's `SECURITY.md`.
+
+## Published advisories
+
+### GHSA-j7mx-4cjh-7988: replayed signed observations could dominate the median
+
+- **Severity:** High. **Weakness:** CWE-294, authentication bypass by capture and replay.
+- **Affected:** `oracle-adapter` in mvua-contract up to release 0.2.0, and the oracle deployed on testnet for the first season.
+- **Reported by:** [@Larslllllll](https://github.com/Larslllllll), privately, through GitHub's vulnerability reporting.
+- **Advisory:** [GHSA-j7mx-4cjh-7988](https://github.com/Mvua-Protocol/mvua-contract/security/advisories/GHSA-j7mx-4cjh-7988)
+
+**What was wrong.** The oracle checked each publisher's signature but did not refuse a signed reading it had already accepted, and its median counted every slot of a shared 16 slot ring rather than one value per publisher. Anyone could resubmit a publisher's public, signed reading. A few copies let one publisher's value decide the median while the two publisher minimum still appeared to pass, which could trigger a drought that did not happen or change its severity. Sixteen copies could push every other publisher out and leave the feed stale, blocking a real trigger.
+
+**Why the damage was limited.** A payout still needed the guardian to record the days, a 24 hour challenge window to pass, and a funded pool. The issue was on testnet only, with no real value at stake.
+
+**The fix** ([PR 19](https://github.com/Mvua-Protocol/mvua-contract/pull/19)):
+
+- Each publisher's readings must carry a strictly later timestamp for the same region and metric, so a signed reading is accepted at most once. A replay fails with `ReplayedObservation` (error 309).
+- The shared ring was replaced by one latest reading per publisher, and the median takes at most one value from each active publisher. Repeating or flooding submissions can no longer add weight or push anyone out.
+- The signed payload format did not change, so publishers needed no update.
+
+**Proven live.** The patched oracle was deployed on testnet on 2026-11-09. On 2026-11-16, after both publishers cleared the 7 day registration timelock, a replayed signed reading was submitted on chain and rejected with error 309. See the [testnet deployment](/docs/reference/deployment) for the live oracle.
+
+Thank you to Lars for a clear report and a responsible disclosure.
+
+## Hardening found in our own review
+
+Before redeploying three contracts in November 2026, we audited them for anything that could cause severe damage. Two changes came out of it:
+
+- **The payout vault now checks every payout against the policy record.** It used to accept the owner and coverage the guardian supplied for each payout. Now the owner, coverage, pool, season and drought index must all match the policy contract's own record, and the policy must still be live, or nothing is paid (`PolicyMismatch`, error 507). Tamper tests and live testnet attempts to redirect or inflate a payout were all refused.
+- **The Soroban SDK was upgraded to 23.5.3**, which fixes three published Stellar advisories (GHSA-4chv-4c6w-w254, GHSA-96xm-fv9w-pf3f, GHSA-x2hw-px52-wp4m). None could be reached from our code, but new deployments ship with the fixes.
+
+Both are proven on chain in the [proving season](/docs/reference/deployment#the-proving-season-on-the-redeployed-contracts).
+
+## Before mainnet
+
+- **An external audit** of the contracts, the index maths and the trust model, with findings resolved in public.
+- **A multi signature guardian** in place of the single testnet key, and fewer steps the guardian can take on its own.
+- **A full beta season** run the way production would be.
