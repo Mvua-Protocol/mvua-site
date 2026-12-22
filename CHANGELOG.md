@@ -19,6 +19,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Storage rent page (`/docs/reference/storage-rent`): how rent works on Stellar, how
+  a testnet price jump blocked the rain reports on 2026-12-22 and how it was
+  resolved, what the completed 30 day live run shows and does not show, and the
+  design changes planned before mainnet. Adds the matching article in `press/`.
 - Home page with hero, problem framing, how parametric insurance works, the five
   contract architecture overview, a trust section and a project status strip.
 - Architecture and index science page: contract responsibilities, purchase and

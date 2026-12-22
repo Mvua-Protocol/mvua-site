@@ -1,0 +1,55 @@
+---
+title: Storage rent
+description: What it costs to keep contracts live on Stellar, how a testnet price jump blocked our rain reports on 22 December 2026, and what we are changing.
+section: Reference
+sectionOrder: 2
+order: 4
+---
+
+On Stellar, you pay to keep a contract live, not only to deploy it. This page explains how that works, what happened when the price jumped on testnet, and what it changes in Mvua's design.
+
+## How rent works
+
+Every contract's code and data has a time to live. Any transaction can extend it by paying rent. If the time runs out, contract code and persistent data are archived. They are not deleted, and can be restored for a fee.
+
+The price depends on how much data the whole network holds. Above a target size it rises steeply, for everyone.
+
+## What happened on 22 December 2026
+
+Stellar testnet passed its storage target: about 7.16 GB of live data against a target of 7 GB. Mvua's own oracle is about 40 KB of that.
+
+Each rain report also renewed the oracle's code for one more day. That normally costs almost nothing. That day it made up more than 99% of the fee:
+
+| | Fee per report (test XLM) |
+| --- | --- |
+| 21 December | about 0.0007 |
+| 22 December | about 2,800 |
+
+The publisher cannot send a fee above about 429 XLM, so it stopped and spent nothing. The reading was already saved. We renewed the oracle's code separately, in six smaller payments totalling 1,932 test XLM, and both reports then went through for 7.2 and 3.1 test XLM.
+
+- [Last renewal of the oracle's code](https://stellar.expert/explorer/testnet/tx/4d4915ecc8993731502ead766f627e6a7e6f67a181ddb73391a2f4fd4ec8b154)
+- [Publisher A's report for 21 December](https://stellar.expert/explorer/testnet/tx/852b4a75050f16dabfd55b1f1495097de37399cc3b514a9767a801050d0553f5)
+- [Publisher B's report for 21 December](https://stellar.expert/explorer/testnet/tx/262229551f87ddb8579d8e7fd339313f4ca1cbc0c1468467409656308731f1ad)
+
+No reading was lost and no result changed. Test XLM has no real value.
+
+## The 30 day live run
+
+Those two reports completed a 30 day run. Two publisher keys reported for every day from 22 November to 21 December 2026. What it does and does not show:
+
+- **It shows** daily fetching, cross checking, signing and submitting, with recovery from late starts, missed days and this price jump.
+- **It was not fully unattended.** GitHub's scheduler skipped or delayed enough starts that we started 12 of the 30 days by hand.
+- **The publishers are not independent yet.** Mvua runs both.
+- **It did not test real rain.** It was Kano's dry season, so every reading was 0 mm, as the 34 year history predicts.
+
+## What we are changing
+
+Before mainnet:
+
+- **Renewals move out of the rain report.** A price jump must never block weather data.
+- **Contracts are renewed well ahead,** while rent is cheap, so a jump leaves weeks to wait instead of hours.
+- **Remaining life and fees are monitored,** with an alert before either becomes a problem.
+
+<Callout type="warn" title="Not in place yet">
+These changes are planned. Today's testnet contracts still renew themselves during each report.
+</Callout>
