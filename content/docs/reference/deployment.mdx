@@ -20,14 +20,16 @@ Each contract has one job (see the [protocol reference](/docs/reference/protocol
 | --- | --- | --- |
 | `risk-pool` | Holds the capital | [CB5S3UUG...2C6GP](https://stellar.expert/explorer/testnet/contract/CB5S3UUGWB6FWWKKX45YBGOWCW3UXDIG6ECOT44ML65X7ALNG3L2C6GP) |
 | `policy` | Records the terms | [CAY4U7XF...4GUZJ](https://stellar.expert/explorer/testnet/contract/CAY4U7XFKMULFTMJP3YS66VNCVFDVGJMM5JGEBPFCVPZYXABBUZ4GUZJ) |
-| `oracle-adapter` | Brings in the weather | [CCB4A2D3...TWSWF](https://stellar.expert/explorer/testnet/contract/CCB4A2D3HYHRRL5XWEPRQPVPC4FD2GAU63WLQOXCW6AFLPNA64ETWSWF) |
+| `oracle-adapter` | Brings in the weather | [CA3MHGDN...EMIZI](https://stellar.expert/explorer/testnet/contract/CA3MHGDNFBWDFX4EVMJN2ZSN2S5MIGPQNITAYDL6UW7AORUNLINEMIZI) |
 | `trigger-engine` | Decides the season | [CBILV7F6...AZRR](https://stellar.expert/explorer/testnet/contract/CBILV7F6PKECVKSYR23RU5VWYGRWKDTFF6EUY53RM6DF6SNYF2MGAZRR) |
 | `payout-vault` | Releases the money | [CB2FGWXE...CA5PH](https://stellar.expert/explorer/testnet/contract/CB2FGWXE4MD54GOSUDQ3FIAZAYU3ZVD345BWFVFITLBH3BCPPFFCA5PH) |
 | settlement token | The USDC style asset | [CAOXWNHS...MGBL](https://stellar.expert/explorer/testnet/contract/CAOXWNHSM7RCF6Z7OQXVOOPE2BBJMCLKZNKRDY23KU6THZLCR7LKMGBL) |
 
 `risk-pool`, `policy` and `payout-vault` were redeployed on 2026-11-23 with per season fee caps and fee payouts, the fix that lets an expired policy still be paid, and a vault that checks every payout against the policy record. The first season ran on the previous ones: [risk-pool](https://stellar.expert/explorer/testnet/contract/CBCM4INQE7EP22NCQNE3CAGYG2OHB52OEBRPPGA7CPOST7XPON3N6KBB), [policy](https://stellar.expert/explorer/testnet/contract/CBVAHVPCKRD7VT7IXNGVDZMFJ5IIXPDD2PZBXOB33FOXPIK632JLJVFM) and [payout-vault](https://stellar.expert/explorer/testnet/contract/CAVTQ46QSIBFOYDAHBTS44ZUUKEMLGXQKETHQVKICY4EEGIPCAYEVK5A).
 
-The `oracle-adapter` was redeployed on 2026-11-09 with a fix that accepts each signed reading only once and counts one value per publisher. The first season below ran on the previous oracle ([CD4XMGP7...2PLWI](https://stellar.expert/explorer/testnet/contract/CD4XMGP7ZSJW7X4HDSTVJAVV4ZXYWVXFSIMM24FUTIT6L3AK2IN2PLWI)), and its transactions remain valid.
+The `oracle-adapter` was redeployed on 2026-12-24 so that rain reports no longer pay the contract's [rent](/docs/reference/storage-rent), and has received the daily reports since 2027-01-01. The proving season below and the 30 day live run used the one before it ([CCB4A2D3...TWSWF](https://stellar.expert/explorer/testnet/contract/CCB4A2D3HYHRRL5XWEPRQPVPC4FD2GAU63WLQOXCW6AFLPNA64ETWSWF)).
+
+That earlier oracle was deployed on 2026-11-09 with a fix that accepts each signed reading only once and counts one value per publisher. The first season below ran on the previous oracle ([CD4XMGP7...2PLWI](https://stellar.expert/explorer/testnet/contract/CD4XMGP7ZSJW7X4HDSTVJAVV4ZXYWVXFSIMM24FUTIT6L3AK2IN2PLWI)), and its transactions remain valid.
 
 ## The first settled season
 

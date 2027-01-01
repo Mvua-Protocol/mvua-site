@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Deployment page lists the `oracle-adapter` redeployed with the rent fix, in use
+  since 2027-01-01. The storage rent page now describes the fix as live, and says
+  what is still to do before mainnet: renewals are by hand, with no alerts yet.
 - Rebuilt the site as a Next.js 15 App Router application. The previous version
   was a build-free static site; the marketing pages and the docs are now React
   and MDX and the project runs with `npm run dev` on port 3000.
