@@ -1,6 +1,6 @@
 ---
 title: Storage rent
-description: What it costs to keep contracts live on Stellar, how a testnet price jump blocked our rain reports on 22 December 2026, and what we are changing.
+description: What it costs to keep contracts live on Stellar, how a testnet price jump blocked our rain reports on 22 December 2026, and what we changed.
 section: Reference
 sectionOrder: 2
 order: 4
@@ -42,14 +42,16 @@ Those two reports completed a 30 day run. Two publisher keys reported for every 
 - **The publishers are not independent yet.** Mvua runs both.
 - **It did not test real rain.** It was Kano's dry season, so every reading was 0 mm, as the 34 year history predicts.
 
-## What we are changing
+## What we changed
 
-Before mainnet:
+- **Rain reports no longer renew the oracle's code.** That was more than 99% of the fee on 22 December. The new oracle has received the daily reports since 1 January 2027, and its first two left the code's expiry unchanged.
+- **Contracts are renewed well ahead.** Testnet later raised its storage target and the price fell, so on 24 December we renewed all five contracts for 120 days. A separate script shows the price first and refuses to pay above a set limit.
 
-- **Renewals move out of the rain report.** A price jump must never block weather data.
-- **Contracts are renewed well ahead,** while rent is cheap, so a jump leaves weeks to wait instead of hours.
-- **Remaining life and fees are monitored,** with an alert before either becomes a problem.
+- [Publisher A's first report to the new oracle](https://stellar.expert/explorer/testnet/tx/ac800f26265d17e1b74fba35466046f244b0f667cc476b3b1ff9bbbed8c4c5a3)
+- [Publisher B's first report to the new oracle](https://stellar.expert/explorer/testnet/tx/2710844c777063768157cffac27de3d38af065b3b8a91e39d62ba1a4bc9c8ee3)
 
-<Callout type="warn" title="Not in place yet">
-These changes are planned. Today's testnet contracts still renew themselves during each report.
+A report still pays a little rent now and then to keep its own reading live. That is a tiny amount of data next to the contract's code.
+
+<Callout type="warn" title="Still to do before mainnet">
+Reports no longer keep the oracle's code live, so someone must renew it before it expires. We do that by hand today. Before mainnet, remaining life and fees need monitoring, with an alert before either becomes a problem.
 </Callout>
